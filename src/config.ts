@@ -4,7 +4,7 @@ export const SITE = {
   title: '进一寸 · OneInchFurther',
   tagline: '怕什么真理无穷，进一寸有一寸的欢喜。',
   description:
-    '保持好奇心，把创造力落进真实内容里。少谈宏大叙事，聊具体问题的实测与思考：自我重建、反内卷育儿、信息判断与 AI 实践。',
+    '保持好奇心，把创造力落进真实内容里。少谈宏大叙事，聊具体问题的实测与思考：自我重建、陪孩子一起成长、信息判断与 AI 实践。',
   url: 'https://oneinchfurther.com',
   avatar: '/avatar.jpg',
   author: '进一寸',
@@ -32,7 +32,7 @@ export const SITE = {
 export const SERIES_LIST = [
   '重新成为自己',
   '工程与AI实战',
-  '不替孩子定义人生',
+  '和孩子一起成长',
   '信息与判断',
   '发刊与随笔',
 ] as const;
