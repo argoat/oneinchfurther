@@ -1,0 +1,21 @@
+---
+import { SITE } from '../config';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      © {year} {SITE.name} · {SITE.enName} — {SITE.tagline}
+    </div>
+    <div class="footer-links">
+      <a href={SITE.social.xUrl} target="_blank" rel="noopener noreferrer">X ({SITE.social.xHandle})</a>
+      {SITE.social.youtubeUrl && (
+        <a href={SITE.social.youtubeUrl} target="_blank" rel="noopener noreferrer">YouTube</a>
+      )}
+      <a href="/rss.xml">RSS</a>
+      <a href={`mailto:${SITE.social.email}`}>联系</a>
+    </div>
+  </div>
+</footer>

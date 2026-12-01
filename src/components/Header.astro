@@ -1,0 +1,26 @@
+---
+import { SITE } from '../config';
+
+const currentPath = Astro.url.pathname;
+const isActive = (path: string) =>
+  path === '/' ? currentPath === '/' : currentPath.startsWith(path);
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand">
+      <img src={SITE.avatar} alt={SITE.name} class="brand-avatar" width="34" height="34" />
+      <span class="brand-text">
+        <span class="brand-name">{SITE.name}</span>
+        <span class="brand-en">{SITE.enName}</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="主导航">
+      <a href="/posts" class={isActive('/posts') ? 'active' : ''}>文章</a>
+      <a href="/about" class={isActive('/about') ? 'active' : ''}>关于</a>
+      <a href="/rss.xml">RSS</a>
+      <a href={SITE.social.xUrl} target="_blank" rel="noopener noreferrer">X</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterBox from '../components/NewsletterBox.astro';
+import { SITE } from '../config';
+---
+
+<BaseLayout title="关于" description="关于「进一寸 · OneInchFurther」——保持好奇心，把创造力落进真实内容里。">
+  <div class="container">
+    <header class="article-header">
+      <h1 class="article-title">关于「进一寸」</h1>
+      <p class="article-subtitle">{SITE.tagline}</p>
+    </header>
+
+    <div class="prose">
+      <p>
+        网站的名字来自胡适先生很温暖的一句话：<strong>“怕什么真理无穷，进一寸有一寸的欢喜。”</strong>
+      </p>
+
+      <p>
+        在信息越来越吵、人越来越容易陷入宏大焦虑的时代，我更欣赏苏轼式的旷达与务实者的好奇心——不急着争论宏大主义，也不在岸上空谈，而是把目光收回具体生活，挑一个真问题，查证据、亲手试水、诚实记录，向前推进一寸。
+      </p>
+
+      <p>
+        对我而言，所谓 Content Creator 不是追逐热点的搬运工，而是<strong>保持好奇心，把自己的思考与创造力（Creativity）持续落进真实的内容与实践里</strong>。
+      </p>
+
+      <h2>这里长期写些什么</h2>
+      <ul>
+        <li><strong>重新成为自己</strong>：走出“等标准答案”的做题家惯性，关于离开职场、生活设计与建立主体性的真实复盘。</li>
+        <li><strong>工程与 AI 实战</strong>：用证据分级、工程思维和 AI 工具解决具体生活与工作难题，以动手落地消解时代焦虑。</li>
+        <li><strong>不替孩子定义人生</strong>：反内卷的育儿反思，以及和孩子一起用好奇心与 AI 学习语言、探索世界的记录。</li>
+        <li><strong>信息与判断</strong>：在信息过载时代，如何筛选高质量信源、跨越语言信息差、形成独立判断。</li>
+      </ul>
+
+      <h2>表达原则</h2>
+      <blockquote>
+        <p>只说“我观察到、我试过、我付出的代价与取舍”，不说“你应该、成功秘诀”。</p>
+      </blockquote>
+
+      <h2>如何找到我</h2>
+      <ul>
+        <li>X（高频思考与日常实测）：<a href={SITE.social.xUrl} target="_blank" rel="noopener noreferrer">{SITE.social.xHandle}</a></li>
+        <li>RSS 订阅：<a href="/rss.xml">oneinchfurther.com/rss.xml</a></li>
+        <li>邮件交流：<a href={`mailto:${SITE.social.email}`}>{SITE.social.email}</a></li>
+      </ul>
+    </div>
+
+    <NewsletterBox />
+  </div>
+</BaseLayout>

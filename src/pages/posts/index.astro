@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, estimateReadingTime } from '../../utils';
+
+const allPosts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const seriesSet = Array.from(new Set(allPosts.map((p) => p.data.series)));
+---
+
+<BaseLayout title="全部文章" description="进一寸 OneInchFurther 的全部深度长文、实操复盘与思考归档。">
+  <div class="container">
+    <header class="article-header">
+      <h1 class="article-title">全部文章</h1>
+      <p class="article-subtitle">
+        不追热点，只沉淀值得反复回看的思考与亲身实践记录。共 {allPosts.length} 篇。
+      </p>
+
+      <div class="filter-bar" role="tablist" aria-label="按系列筛选">
+        <button type="button" class="filter-btn active" data-series="all">
+          全部 ({allPosts.length})
+        </button>
+        {seriesSet.map((series) => (
+          <button type="button" class="filter-btn" data-series={series}>
+            {series}
+          </button>
+        ))}
+      </div>
+    </header>
+
+    <div class="post-list" id="posts-container">
+      {allPosts.map((post) => (
+        <a
+          href={`/posts/${post.id}`}
+          class="post-card"
+          data-series={post.data.series}
+        >
+          <div class="post-meta">
+            <span class="series-tag">{post.data.series}</span>
+            <time datetime={post.data.pubDate.toISOString()}>
+              {formatDate(post.data.pubDate)}
+            </time>
+            <span>· 约 {estimateReadingTime(post.body)} 分钟阅读</span>
+          </div>
+          <h3>{post.data.title}</h3>
+          <p>{post.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const cards = document.querySelectorAll<HTMLAnchorElement>('#posts-container .post-card');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.series || 'all';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          const match = selected === 'all' || card.dataset.series === selected;
+          card.style.display = match ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,58 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsletterBox from '../../components/NewsletterBox.astro';
+import { SITE } from '../../config';
+import { formatDate, estimateReadingTime } from '../../utils';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const readingTime = estimateReadingTime(post.body);
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  ogType="article"
+>
+  <article class="container">
+    <header class="article-header">
+      <div class="post-meta">
+        <span class="series-tag">{post.data.series}</span>
+        <time datetime={post.data.pubDate.toISOString()}>
+          {formatDate(post.data.pubDate)}
+        </time>
+        <span>· 约 {readingTime} 分钟阅读</span>
+      </div>
+      <h1 class="article-title">{post.data.title}</h1>
+      {post.data.subtitle && (
+        <p class="article-subtitle">{post.data.subtitle}</p>
+      )}
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <div class="article-footer-actions">
+      <a href="/posts">← 返回全部文章</a>
+      <a
+        href={post.data.xThreadUrl || SITE.social.xUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        去 X 上参与讨论 →
+      </a>
+    </div>
+
+    <NewsletterBox compact />
+  </article>
+</BaseLayout>

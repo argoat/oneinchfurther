@@ -1,0 +1,69 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsletterBox from '../components/NewsletterBox.astro';
+import { SITE } from '../config';
+import { formatDate, estimateReadingTime } from '../utils';
+
+const allPosts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const recentPosts = allPosts.slice(0, 6);
+---
+
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <img
+          src={SITE.avatar}
+          alt={SITE.name}
+          class="hero-avatar"
+          width="84"
+          height="84"
+        />
+        <div>
+          <h1 class="hero-title">{SITE.name} · {SITE.enName}</h1>
+          <p class="hero-tagline">{SITE.tagline}</p>
+        </div>
+      </div>
+
+      <p class="hero-desc">
+        {SITE.description}
+      </p>
+
+      <div class="hero-links">
+        <a href={SITE.social.xUrl} target="_blank" rel="noopener noreferrer" class="pill-link">
+          在 X 上关注 {SITE.social.xHandle} →
+        </a>
+        <a href="/posts" class="pill-link">浏览全部文章 ({allPosts.length})</a>
+        <a href="/about" class="pill-link">关于「进一寸」</a>
+      </div>
+    </section>
+
+    <NewsletterBox />
+
+    <section aria-label="最新文章">
+      <div class="section-header">
+        <h2>最新长文与实测</h2>
+        <a href="/posts" class="section-more">查看全部 →</a>
+      </div>
+
+      <div class="post-list">
+        {recentPosts.map((post) => (
+          <a href={`/posts/${post.id}`} class="post-card">
+            <div class="post-meta">
+              <span class="series-tag">{post.data.series}</span>
+              <time datetime={post.data.pubDate.toISOString()}>
+                {formatDate(post.data.pubDate)}
+              </time>
+              <span>· 约 {estimateReadingTime(post.body)} 分钟阅读</span>
+            </div>
+            <h3>{post.data.title}</h3>
+            <p>{post.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

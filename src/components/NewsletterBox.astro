@@ -1,0 +1,61 @@
+---
+import { SITE } from '../config';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const kitFormId = SITE.newsletter.kitFormId.trim();
+const hasKit = kitFormId.length > 0;
+const kitAction = hasKit
+  ? `https://app.kit.com/forms/${kitFormId}/subscriptions`
+  : '#';
+---
+
+<section class="newsletter-box" id="newsletter">
+  <span class="newsletter-badge">FREE NEWSLETTER</span>
+  <h2>{SITE.newsletter.headline}</h2>
+  {!compact && <p>{SITE.newsletter.subheadline}</p>}
+
+  {hasKit ? (
+    <form
+      action={kitAction}
+      method="post"
+      target="_blank"
+      class="newsletter-form"
+      data-sv-form={kitFormId}
+    >
+      <input
+        type="email"
+        name="email_address"
+        required
+        autocomplete="email"
+        placeholder={SITE.newsletter.placeholder}
+        class="newsletter-input"
+        aria-label="电子邮箱"
+      />
+      <button type="submit" class="newsletter-btn">
+        {SITE.newsletter.buttonText}
+      </button>
+    </form>
+  ) : (
+    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('邮件订阅通道正在接入 Kit，欢迎先通过顶部 RSS 或 X 关注最新更新！');">
+      <input
+        type="email"
+        placeholder={SITE.newsletter.placeholder}
+        class="newsletter-input"
+        aria-label="电子邮箱"
+      />
+      <button type="submit" class="newsletter-btn">
+        {SITE.newsletter.buttonText}
+      </button>
+    </form>
+  )}
+
+  <p class="newsletter-note">
+    {hasKit
+      ? '免费订阅，不发垃圾邮件，随时一键退订。'
+      : '提示：在 src/config.ts 填入你的 Kit Form ID 后，此订阅框将自动生效。'}
+  </p>
+</section>
