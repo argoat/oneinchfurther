@@ -8,17 +8,12 @@ export const SITE = {
   url: 'https://oneinchfurther.com',
   avatar: '/avatar.jpg',
   author: '进一寸',
-  // 社交链接（如更改 X handle，直接改这里即可全站生效）
   social: {
     xUrl: 'https://x.com/OneInchFurther',
     xHandle: '@OneInchFurther',
-    youtubeUrl: '', // 后续开通 YouTube 频道后填入
+    youtubeUrl: '',
     email: 'hi@oneinchfurther.com',
   },
-  // Kit (原 ConvertKit) 免费 Newsletter 订阅表单配置：
-  // 1. 登录 kit.com -> Audience growth -> Landing Pages & Forms -> Create new -> Form -> Inline
-  // 2. 点 Publish，找到形如 https://app.kit.com/forms/1234567/subscriptions 中的数字 ID（例如 1234567）
-  // 3. 把数字 ID 填到下面的 kitFormId，推送 GitHub 后全站订阅框即自动打通！
   newsletter: {
     kitFormId: '10266661',
     headline: '订阅「进一寸」邮件通讯',
@@ -29,10 +24,57 @@ export const SITE = {
   },
 } as const;
 
-export const SERIES_LIST = [
-  '重新成为自己',
-  '工程与AI实战',
-  '和孩子一起成长',
-  '信息与判断',
-  '发刊与随笔',
-] as const;
+export interface SeriesInfo {
+  slug: string;
+  name: string;
+  tagline: string;
+  description: string;
+}
+
+export const SERIES_META: SeriesInfo[] = [
+  {
+    slug: 'become-yourself',
+    name: '重新成为自己',
+    tagline: '身份觉醒 · 能力重建 · 生活重构',
+    description:
+      '从习惯等待标准答案，到建立个体自觉、重新理解工作、信息与选择，一步步设计自己愿意长期过的生活。',
+  },
+  {
+    slug: 'growing-with-kids',
+    name: '和孩子一起成长',
+    tagline: '平等 · 尊重 · 好奇心与陪伴',
+    description:
+      '以尊重、独立与自由为底色，陪伴孩子在日常中认识自己，一起用好奇心和 AI 学语言、探索世界。',
+  },
+  {
+    slug: 'engineering-and-ai',
+    name: '工程与AI实战',
+    tagline: '证据意识 · 动手落地 · 解决具体问题',
+    description:
+      '少谈抽象焦虑，用工程思维和 AI 工具解决真实生活与工作难题，在一次次小实验里获得笃定感。',
+  },
+  {
+    slug: 'information-and-judgment',
+    name: '信息与判断',
+    tagline: '一手信源 · 跨语言视野 · 独立思考',
+    description:
+      '在信息丰沛的时代，借用学术阅读与实证习惯过滤噪音、跨越语言信息差、形成自己的判断力。',
+  },
+  {
+    slug: 'essays',
+    name: '发刊与随笔',
+    tagline: '起点 · 日常观察 · 跨主题记录',
+    description:
+      '关于「进一寸」的初心、阅读札记与未归入固定专栏的思考切片。',
+  },
+];
+
+export const SERIES_LIST = SERIES_META.map((s) => s.name);
+
+export function getSeriesByName(name: string): SeriesInfo | undefined {
+  return SERIES_META.find((s) => s.name === name);
+}
+
+export function getSeriesBySlug(slug: string): SeriesInfo | undefined {
+  return SERIES_META.find((s) => s.slug === slug);
+}

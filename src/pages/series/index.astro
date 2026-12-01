@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SERIES_META } from '../../config';
+
+const allPosts = await getCollection('posts', ({ data }) => !data.draft);
+
+const seriesWithCounts = SERIES_META.map((series) => {
+  const posts = allPosts
+    .filter((p) => p.data.series === series.name)
+    .sort((a, b) => {
+      if (a.data.seriesOrder != null && b.data.seriesOrder != null) {
+        return a.data.seriesOrder - b.data.seriesOrder;
+      }
+      return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+    });
+  return { ...series, count: posts.length, previewPosts: posts.slice(0, 3) };
+});
+---
+
+<BaseLayout title="专题系列" description="进一寸 OneInchFurther 的长期写作专题分类：重新成为自己、和孩子一起成长、工程与AI实战、信息与判断。">
+  <div class="container">
+    <header class="article-header">
+      <h1 class="article-title">专题系列</h1>
+      <p class="article-subtitle">
+        按长期主题归档，每一篇都可独立阅读，连起来是一段持续推进的思考与实践轨迹。
+      </p>
+    </header>
+
+    <div class="series-grid">
+      {seriesWithCounts.map((s) => (
+        <a href={`/series/${s.slug}`} class="series-card">
+          <div class="series-card-top">
+            <span class="series-tag">{s.count > 0 ? `${s.count} 篇已发布` : '筹备中'}</span>
+            <span class="series-arrow">→</span>
+          </div>
+          <h2>{s.name}</h2>
+          <p class="series-tagline">{s.tagline}</p>
+          <p class="series-desc">{s.description}</p>
+          {s.previewPosts.length > 0 && (
+            <ul class="series-preview-list">
+              {s.previewPosts.map((p) => (
+                <li>
+                  {p.data.seriesOrder != null && (
+                    <span class="series-num">
+                      {String(p.data.seriesOrder).padStart(2, '0')}
+                    </span>
+                  )}
+                  <span>{p.data.title}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

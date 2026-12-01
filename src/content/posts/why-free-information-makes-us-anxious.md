@@ -4,6 +4,7 @@ subtitle: "从刷不完的 AI 新工具动态，到用证据意识和具体实�
 description: "当我们终于可以低成本接触全球一手资料、播客和 AI 新工具，焦虑感却不降反升。分享我观察到的三个深层原因，以及借用学术文献阅读习惯搭建的四个信息过滤办法。"
 pubDate: 2026-12-01
 series: "重新成为自己"
+seriesOrder: 3
 tags: ["信息过滤", "独立判断", "自我重建", "AI"]
 featured: true
 draft: false

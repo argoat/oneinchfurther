@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NewsletterBox from '../../components/NewsletterBox.astro';
-import { SITE } from '../../config';
+import { SITE, getSeriesByName } from '../../config';
 import { formatDate, estimateReadingTime } from '../../utils';
 
 export async function getStaticPaths() {
@@ -16,6 +16,23 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const readingTime = estimateReadingTime(post.body);
+const seriesInfo = getSeriesByName(post.data.series);
+
+const sameSeriesPosts = (
+  await getCollection('posts', ({ data }) => !data.draft && data.series === post.data.series)
+).sort((a, b) => {
+  if (a.data.seriesOrder != null && b.data.seriesOrder != null) {
+    return a.data.seriesOrder - b.data.seriesOrder;
+  }
+  return a.data.pubDate.valueOf() - b.data.pubDate.valueOf();
+});
+
+const currentIdx = sameSeriesPosts.findIndex((p) => p.id === post.id);
+const prevPost = currentIdx > 0 ? sameSeriesPosts[currentIdx - 1] : null;
+const nextPost =
+  currentIdx >= 0 && currentIdx < sameSeriesPosts.length - 1
+    ? sameSeriesPosts[currentIdx + 1]
+    : null;
 ---
 
 <BaseLayout
@@ -26,7 +43,14 @@ const readingTime = estimateReadingTime(post.body);
   <article class="container">
     <header class="article-header">
       <div class="post-meta">
-        <span class="series-tag">{post.data.series}</span>
+        {seriesInfo ? (
+          <a href={`/series/${seriesInfo.slug}`} class="series-tag series-tag-link">
+            {post.data.series}
+            {post.data.seriesOrder != null && ` · ${String(post.data.seriesOrder).padStart(2, '0')}`}
+          </a>
+        ) : (
+          <span class="series-tag">{post.data.series}</span>
+        )}
         <time datetime={post.data.pubDate.toISOString()}>
           {formatDate(post.data.pubDate)}
         </time>
@@ -42,8 +66,29 @@ const readingTime = estimateReadingTime(post.body);
       <Content />
     </div>
 
+    {(prevPost || nextPost) && (
+      <nav class="series-nav" aria-label="同系列阅读导航">
+        {prevPost ? (
+          <a href={`/posts/${prevPost.id}`} class="series-nav-card">
+            <span class="series-nav-label">← 同系列上一篇</span>
+            <span class="series-nav-title">{prevPost.data.title}</span>
+          </a>
+        ) : (
+          <div />
+        )}
+        {nextPost && (
+          <a href={`/posts/${nextPost.id}`} class="series-nav-card series-nav-next">
+            <span class="series-nav-label">同系列下一篇 →</span>
+            <span class="series-nav-title">{nextPost.data.title}</span>
+          </a>
+        )}
+      </nav>
+    )}
+
     <div class="article-footer-actions">
-      <a href="/posts">← 返回全部文章</a>
+      <a href={seriesInfo ? `/series/${seriesInfo.slug}` : '/posts'}>
+        ← 返回「{post.data.series}」专题
+      </a>
       <a
         href={post.data.xThreadUrl || SITE.social.xUrl}
         target="_blank"

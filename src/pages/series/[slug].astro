@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsletterBox from '../../components/NewsletterBox.astro';
+import { SERIES_META } from '../../config';
+import { formatDate, estimateReadingTime } from '../../utils';
+
+export async function getStaticPaths() {
+  return SERIES_META.map((series) => ({
+    params: { slug: series.slug },
+    props: { series },
+  }));
+}
+
+const { series } = Astro.props;
+const posts = (
+  await getCollection('posts', ({ data }) => !data.draft && data.series === series.name)
+).sort((a, b) => {
+  if (a.data.seriesOrder != null && b.data.seriesOrder != null) {
+    return a.data.seriesOrder - b.data.seriesOrder;
+  }
+  return a.data.pubDate.valueOf() - b.data.pubDate.valueOf();
+});
+---
+
+<BaseLayout title={`专题：${series.name}`} description={series.description}>
+  <div class="container">
+    <header class="article-header">
+      <div class="post-meta">
+        <a href="/series" class="series-back-link">← 全部专题</a>
+        <span>· 共 {posts.length} 篇</span>
+      </div>
+      <h1 class="article-title">{series.name}</h1>
+      <p class="series-tagline-lg">{series.tagline}</p>
+      <p class="article-subtitle">{series.description}</p>
+    </header>
+
+    {posts.length > 0 ? (
+      <div class="post-list">
+        {posts.map((post, idx) => {
+          const num = post.data.seriesOrder ?? idx + 1;
+          return (
+            <a href={`/posts/${post.id}`} class="post-card">
+              <div class="post-meta">
+                <span class="series-tag">第 {String(num).padStart(2, '0')} 篇</span>
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {formatDate(post.data.pubDate)}
+                </time>
+                <span>· 约 {estimateReadingTime(post.body)} 分钟阅读</span>
+              </div>
+              <h3>{post.data.title}</h3>
+              <p>{post.data.description}</p>
+            </a>
+          );
+        })}
+      </div>
+    ) : (
+      <div class="empty-series-box">
+        <p>这个专题的第一批文章正在打磨中，欢迎先订阅下方邮件通讯，发布后会第一时间推送。</p>
+      </div>
+    )}
+
+    <NewsletterBox compact />
+  </div>
+</BaseLayout>
