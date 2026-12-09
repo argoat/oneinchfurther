@@ -54,11 +54,11 @@ export const SERIES_META: SeriesInfo[] = [
       '少谈抽象焦虑，用工程思维和 AI 工具解决真实生活与工作难题，在一次次小实验里获得笃定感。',
   },
   {
-    slug: 'information-and-judgment',
-    name: '信息与判断',
-    tagline: '一手信源 · 跨语言视野 · 独立思考',
+    slug: 'information-garden',
+    name: '自建信息花园',
+    tagline: '走出内外茧房 · 一手信源 · RSS 与独立视野',
     description:
-      '在信息丰沛的时代，借用学术阅读与实证习惯过滤噪音、跨越语言信息差、形成自己的判断力。',
+      '越过内外双重信息茧房与算法喧嚣，分享如何筛选高价值英文与人文信源、驯化推荐流，并用独立博客与 RSS 搭建滋养自己的信息生态。',
   },
   {
     slug: 'essays',
