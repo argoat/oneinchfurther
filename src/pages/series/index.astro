@@ -43,7 +43,7 @@ const seriesWithCounts = SERIES_META.map((series) => {
                 <li>
                   {p.data.seriesOrder != null && (
                     <span class="series-num">
-                      {String(p.data.seriesOrder).padStart(2, '0')}
+                      第{p.data.seriesOrder}篇
                     </span>
                   )}
                   <span>{p.data.title}</span>

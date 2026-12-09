@@ -42,7 +42,7 @@ const posts = (
           return (
             <a href={`/posts/${post.id}`} class="post-card">
               <div class="post-meta">
-                <span class="series-tag">第 {String(num).padStart(2, '0')} 篇</span>
+                <span class="series-tag">第 {num} 篇</span>
                 <time datetime={post.data.pubDate.toISOString()}>
                   {formatDate(post.data.pubDate)}
                 </time>

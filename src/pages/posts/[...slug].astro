@@ -46,7 +46,7 @@ const nextPost =
         {seriesInfo ? (
           <a href={`/series/${seriesInfo.slug}`} class="series-tag series-tag-link">
             {post.data.series}
-            {post.data.seriesOrder != null && ` · ${String(post.data.seriesOrder).padStart(2, '0')}`}
+            {post.data.seriesOrder != null && ` · 第 ${post.data.seriesOrder} 篇`}
           </a>
         ) : (
           <span class="series-tag">{post.data.series}</span>
