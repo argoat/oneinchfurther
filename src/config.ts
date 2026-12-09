@@ -22,6 +22,14 @@ export const SITE = {
     buttonText: '免费订阅',
     placeholder: '输入你的常用邮箱',
   },
+  // 访问量与读者来源统计（任选其一或同时开启，留空则不加载）：
+  // 1. Cloudflare Web Analytics：可在 Cloudflare 后台一键开启自动注入（无需填这里），或填入 Beacon Token
+  // 2. Umami Cloud (https://cloud.umami.is 免费 10万事件/月)：注册添加 oneinchfurther.com 后把 Website ID 填进 umamiWebsiteId
+  analytics: {
+    umamiWebsiteId: '',
+    umamiSrc: 'https://cloud.umami.is/script.js',
+    cloudflareBeaconToken: '',
+  },
 } as const;
 
 export interface SeriesInfo {
