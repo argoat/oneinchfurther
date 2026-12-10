@@ -26,7 +26,7 @@ export const SITE = {
   // 1. Cloudflare Web Analytics：可在 Cloudflare 后台一键开启自动注入（无需填这里），或填入 Beacon Token
   // 2. Umami Cloud (https://cloud.umami.is 免费 10万事件/月)：注册添加 oneinchfurther.com 后把 Website ID 填进 umamiWebsiteId
   analytics: {
-    umamiWebsiteId: '',
+    umamiWebsiteId: 'f9cf00bf-7665-4392-ab07-dda4568a175e',
     umamiSrc: 'https://cloud.umami.is/script.js',
     cloudflareBeaconToken: '',
   },
